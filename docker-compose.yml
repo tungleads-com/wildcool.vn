@@ -1,4 +1,4 @@
-# Local dev cho thacotaihanoi.vn (PHP 8.3, MariaDB 10.11). Port theo ~/.claude/docs/port-registry.md (slot 05).
+# Local dev cho wildcool.vn (PHP 8.3, MariaDB 10.11). Port theo ~/.claude/docs/port-registry.md (slot 11).
 # Chạy: docker compose up -d  →  http://localhost:${WEB_PORT}
 # WP core nằm ở ./wordpress (gitignore). Theme + plugin mount thẳng từ monorepo ⇒ sửa code thấy ngay.
 x-wp-env: &wp-env
@@ -15,7 +15,7 @@ x-wp-env: &wp-env
 # Gốc monorepo không phải theme ⇒ phải trỏ đúng 4 thư mục (thiếu ⇒ WP báo `theme_no_stylesheet`).
 x-wp-volumes: &wp-volumes
   - ./wordpress:/var/www/html
-  - ./child-theme-thacotaihanoi:/var/www/html/wp-content/themes/tungleads-theme-thacotaihanoi
+  - ./child-theme-wildcool:/var/www/html/wp-content/themes/tungleads-theme-wildcool
   - ./parent-theme:/var/www/html/wp-content/themes/tungleads-theme
   - ./plugin-tien-ich:/var/www/html/wp-content/plugins/pl-tien-ich-tungleads
   - ./plugin-zalo:/var/www/html/wp-content/plugins/button-call-zalo-tungleads
@@ -25,13 +25,13 @@ services:
   web:
     image: wordpress:php8.3-apache
     depends_on: [db]
-    ports: ["127.0.0.1:${WEB_PORT:-8105}:80"]
+    ports: ["127.0.0.1:${WEB_PORT:-8111}:80"]
     environment: *wp-env
     volumes: *wp-volumes
 
   db:
     image: mariadb:10.11
-    ports: ["127.0.0.1:${DB_PORT:-3405}:3306"]
+    ports: ["127.0.0.1:${DB_PORT:-3411}:3306"]
     environment:
       MARIADB_DATABASE: ${DB_NAME}
       MARIADB_USER: ${DB_USER}
