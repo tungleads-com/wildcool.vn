@@ -1,0 +1,247 @@
+/* ==========================================================================
+   WCL4.2 — Skin theo bản demo thiết kế (navy #102d56 + xanh logo #00569a; vàng #f2bd3d chỉ trên nền tối; font Arial hệ thống).
+   Nạp SAU `wildcool.css`: token màu nằm ở `:root` của file đó; file này chỉ restyle thành phần
+   (header · hero · tab · thẻ xe · tin tức · form báo giá · footer). Số đo lấy từ `wildcool-static/styles.css`.
+   ========================================================================== */
+
+body { font-size: 15px; color: var(--wcl-text); }
+
+/* ---------- Header (nền TRẮNG, chữ navy — Tùng chốt 2026-10-09) ---------- */
+.wcl-header {
+  background: #fff;
+  border-bottom: 1px solid var(--wcl-line);
+  box-shadow: 0 2px 12px rgba(23, 43, 77, .06);
+  color: var(--wcl-text);
+}
+.wcl-header .wcl-container { min-height: 72px; gap: 28px; }
+/* Logo chữ (khi chưa có ảnh logo): mặc định chữ TRẮNG cho footer navy; header trắng đặt lại bên dưới */
+.wcl-logo-mark {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: none; border: 1px solid #fff; color: #fff;
+  font-size: 8px; font-weight: 700; line-height: 10px; letter-spacing: 0; text-align: center;
+}
+.wcl-logo-mark small { font-size: 6px; }
+.wcl-logo-text b { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+.wcl-logo-text span { font-size: 8px; letter-spacing: 1px; color: #a9c8ee; margin-top: 4px; }
+.wcl-header .wcl-logo-mark { border-color: var(--wcl-navy); color: var(--wcl-navy); }
+.wcl-header .wcl-logo-text b { color: var(--wcl-navy); }
+.wcl-header .wcl-logo-text span { color: var(--wcl-muted); }
+.wcl-nav a {
+  color: var(--wcl-navy); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px;
+}
+/* Hover/hiện tại: xanh đậm; gạch chân dưới là xanh logo */
+.wcl-nav > ul > li > a:hover,
+.wcl-nav a.is-active,
+.wcl-nav .current-menu-item > a,
+.wcl-nav .current_page_item > a { color: var(--wcl-primary-dark); }
+/* Menu con (nền trắng) giữ chữ tối, không in hoa */
+.wcl-nav .sub-menu a { color: var(--wcl-text); text-transform: none; font-size: 14px; letter-spacing: 0; }
+.wcl-nav .sub-menu .current-menu-item > a,
+.wcl-nav .sub-menu a:hover { color: var(--wcl-primary-dark); }
+.wcl-hotline { background: var(--wcl-primary); color: #fff; padding: 0 16px 0 6px; border-radius: 999px; min-height: 40px; }
+.wcl-hotline .ic { background: transparent; color: #fff; width: 30px; height: 30px; }
+.wcl-hotline small { display: none; }
+.wcl-hotline b { font-size: 12px; font-weight: 700; color: #fff; }
+.wcl-hotline:hover { background: var(--wcl-primary-dark); }
+.wcl-burger span { background: var(--wcl-navy); }
+.wcl-search-toggle, .wcl-cart-link { background: var(--wcl-surface); color: var(--wcl-navy); }
+.wcl-search-toggle:hover, .wcl-cart-link:hover { background: var(--wcl-primary); color: var(--wcl-on-primary); }
+
+/* ---------- Hero ---------- */
+.wcl-hero {
+  background: linear-gradient(110deg, #0b2850 0%, #123760 55%, #1e4b82 100%);
+  color: #fff;
+  min-height: 560px;
+  display: flex; align-items: flex-end;
+}
+.wcl-hero-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+/* Lớp phủ navy đủ đậm để chữ trắng ĐỌC ĐƯỢC trên ảnh sáng (đo: đoạn mô tả hero mờ trên ảnh xe) */
+.wcl-hero.has-img::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #0b2850e6 0%, #0b2850a6 50%, #0b285040 100%); }
+@media (max-width: 900px) { .wcl-hero.has-img::before { background: linear-gradient(180deg, #0b2850cc, #0b2850f2); } }
+.wcl-hero .wcl-container.wcl-hero-grid {
+  position: relative; z-index: 2;
+  grid-template-columns: 1fr 390px; gap: 40px; align-items: end;
+  padding-top: 80px; padding-bottom: 90px;
+}
+.wcl-hero-badge {
+  background: none; border: 0; box-shadow: none; padding: 0; margin-bottom: 16px; border-radius: 0;
+  color: var(--wcl-gold); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+}
+.wcl-hero h1 { font-size: clamp(40px, 6vw, 78px); line-height: 1.03; text-transform: uppercase; margin: 0 0 16px; letter-spacing: 0; }
+.wcl-hero h1 em { color: var(--wcl-gold); }
+.wcl-hero p { color: #dce8f5; line-height: 1.8; font-size: 15px; max-width: 500px; }
+.wcl-hero .wcl-btn { text-transform: uppercase; font-size: 11px; font-weight: 700; padding: 14px 22px; }
+/* Nút trên nền tối giữ VÀNG để đủ tương phản (xanh logo trên navy/ảnh tối sẽ chìm) */
+.wcl-hero .wcl-btn-primary, .wcl-finder .wcl-btn-primary { background: var(--wcl-gold); color: var(--wcl-on-gold); }
+.wcl-hero .wcl-btn-primary:hover, .wcl-finder .wcl-btn-primary:hover { background: #fff; }
+.wcl .wcl-hero a.wcl-btn-primary { color: #000; } /* 2026-10-10 (Tùng): chữ nút "Xem dòng xe" màu đen */
+.wcl-hero .wcl-btn-ghost { color: #fff; border-color: #ffffff66; }
+.wcl-hero .wcl-btn-ghost:hover { border-color: var(--wcl-gold); color: var(--wcl-gold); }
+
+/* Ô "Bạn cần chở gì?" */
+.wcl-finder {
+  padding: 26px; border: 1px solid #ffffff33; background: #ffffff1a; backdrop-filter: blur(12px); border-radius: 5px;
+}
+.wcl-finder h2 { margin: 8px 0 20px; font-size: 27px; color: #fff; }
+.wcl-finder select {
+  width: 100%; padding: 14px; border: 0; border-radius: 5px; background: #fff; color: #4a5568; font: inherit;
+}
+.wcl-finder-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.wcl-finder-quick a {
+  padding: 15px 8px; text-align: center; color: #fff; border: 1px solid #ffffff44; border-radius: 5px; font-size: 13px;
+}
+.wcl-finder-quick a:hover { border-color: var(--wcl-gold); color: var(--wcl-gold); }
+.wcl-finder .wcl-btn { width: 100%; justify-content: center; margin-top: 16px; text-transform: uppercase; font-size: 11px; font-weight: 700; }
+
+/* ---------- Dải 4 cụm tin cậy ---------- */
+.wcl-features { margin-top: -38px; gap: 12px; }
+.wcl-feature { border: 0; border-radius: 5px; box-shadow: 0 12px 30px #172b4d18; align-items: center; padding: 20px; }
+.wcl-feature .ic { border-radius: 50%; background: var(--wcl-primary-tint); color: var(--wcl-primary); }
+.wcl-feature b { font-size: 13px; text-transform: uppercase; }
+.wcl-feature span { font-size: 11px; }
+
+/* ---------- Khối + tiêu đề ---------- */
+.wcl-section { padding: 70px 0; }
+.wcl-section.alt { background: var(--wcl-surface); }
+.wcl-section-head { border-bottom: 0; padding-bottom: 0; }
+@media (min-width: 769px) { .wcl-section-head { align-items: flex-end; } }
+.wcl-section-head h2 { font-size: clamp(26px, 3vw, 38px); text-transform: uppercase; letter-spacing: 0; }
+.wcl-section-head h2::after { display: none; }
+.wcl-section-head .wcl-eyebrow {
+  background: none; padding: 0; border-radius: 0; color: var(--wcl-primary); font-size: 11px; font-weight: 700; letter-spacing: 3px; margin-bottom: 8px;
+}
+.wcl a.wcl-link-more { color: var(--wcl-primary); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+/* Khối sản phẩm theo danh mục (Xe tải van, Tải trung…): tiêu đề giữa trang như demo */
+.wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head { justify-content: center; text-align: center; position: relative; margin-bottom: 35px; }
+.wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head .wcl-link-more { position: absolute; right: 0; bottom: 6px; }
+
+/* ---------- Thẻ danh mục (ảnh + lớp phủ navy) ---------- */
+/* Nền thẻ SÁNG + ảnh 100% để thấy rõ xe; lớp phủ navy chỉ nằm ~45% phía dưới để chữ trắng đọc được. */
+.wcl-cat { aspect-ratio: auto; min-height: 285px; border-radius: 5px; background: linear-gradient(180deg, #f3f6fa, #dfe7f0); box-shadow: none; }
+.wcl-cat-overlay { background: linear-gradient(180deg, transparent 50%, rgba(7, 27, 54, .92) 100%); padding: 24px; }
+.wcl-cat-overlay b { font-size: 20px; text-transform: uppercase; margin: 7px 0; }
+.wcl-cat-overlay span { font-size: 12px; opacity: .8; }
+.wcl-cat-overlay .wcl-cat-count {
+  align-self: flex-start; background: var(--wcl-gold); color: var(--wcl-on-gold); opacity: 1;
+  padding: 6px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase;
+}
+/* Ảnh trống (chưa có ảnh danh mục): nền gradient thay ảnh vỡ */
+.wcl-cat:not(:has(img[src])) { background: linear-gradient(135deg, #123760, #0b2850); }
+
+/* ---------- Tab sản phẩm (pill vàng) ---------- */
+.wcl-tabs-block { background: #fff; }
+.wcl-tablist { gap: 14px; margin-bottom: 42px; }
+.wcl-tablist__btn { padding: 0 24px; min-height: 50px; font-size: 14px; font-weight: 700; border-radius: 999px; }
+.wcl-tablist__btn:hover { background: var(--wcl-primary-tint); border-color: var(--wcl-primary); color: var(--wcl-primary-dark); }
+.wcl-tablist__btn.is-active { background: var(--wcl-primary); border-color: var(--wcl-primary); color: #fff; }
+
+/* ⚠️ Link màu riêng phải dùng `.wcl a.xxx` (0,2,1): rule nền `.wcl a { color: inherit }` của theme đè mất `.xxx` đơn. */
+/* ---------- Thẻ sản phẩm ---------- */
+.wcl-products { gap: 20px; }
+.wcl-card { border-radius: 5px; border-color: #e4e9f0; box-shadow: 0 0 3px rgb(0 0 0 / 30%); }
+.wcl-card-media { aspect-ratio: 220 / 160; background: linear-gradient(135deg, #eaf0f8, #dfe8f4); }
+.wcl-card-media img { object-fit: cover; }
+.wcl-card-body { padding: 20px; gap: 0; }
+.wcl-card-title { font-size: 16px; font-weight: 700; text-transform: uppercase; color: var(--wcl-navy); margin-bottom: 20px; }
+.wcl-card-spec {
+  display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #edf0f3; padding: 12px 0; font-size: 13px; color: #70809a;
+}
+.wcl-card-spec strong { color: var(--wcl-navy); text-align: right; }
+.wcl-card-spec > span { display: inline-flex; align-items: center; gap: 7px; flex: none; white-space: nowrap; }
+.wcl-card-spec svg { flex: none; width: 16px; height: 16px; color: var(--wcl-gold); }
+.wcl-card .wcl-price { margin-top: 8px; }
+.wcl a.wcl-card-quote {
+  display: flex; justify-content: space-between; margin-top: 10px; padding-top: 12px; border-top: 1px solid #edf0f3;
+  color: var(--wcl-primary); font-size: 12px; font-weight: 700; text-transform: uppercase;
+}
+.wcl a.wcl-card-quote:hover { color: var(--wcl-navy); }
+
+/* ---------- Tin tức ---------- */
+.wcl-news-feature__main, .wcl-news-row, .wcl-news-mini { border-radius: 5px; border-color: #e4e9f0; background: #fff; }
+.wcl-news-feature__title, .wcl-news-row__title, .wcl-news-mini__title { color: var(--wcl-navy); }
+.wcl-news-feature__date, .wcl-news-row__date, .wcl-news-mini__date { color: var(--wcl-primary); font-weight: 700; }
+
+/* ---------- Khối liên hệ + form báo giá ---------- */
+.wcl-lead { background: var(--wcl-navy); color: #fff; padding: 80px 0; }
+.wcl-lead-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; }
+.wcl-lead .wcl-eyebrow { color: var(--wcl-gold); font-size: 11px; font-weight: 700; letter-spacing: 3px; }
+.wcl-lead h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; text-transform: uppercase; margin: 0 0 16px; }
+.wcl-lead h2 em { color: var(--wcl-gold); font-style: normal; }
+.wcl-lead p { color: #bed1e9; line-height: 1.7; max-width: 520px; }
+.wcl a.wcl-lead-tel { display: inline-block; margin-top: 8px; color: var(--wcl-gold); font-weight: 700; }
+.wcl-quote { background: #fff; padding: 24px; border-radius: 5px; color: var(--wcl-navy); }
+.wcl-quote input, .wcl-quote select, .wcl-quote textarea {
+  display: block; width: 100%; border: 1px solid #e4e8ed; border-radius: 5px; padding: 13px; margin-bottom: 12px; font: inherit; color: var(--wcl-navy); background: #fff;
+}
+.wcl-quote textarea { resize: vertical; }
+.wcl-quote .wcl-btn { width: 100%; justify-content: center; text-transform: uppercase; font-size: 11px; font-weight: 700; padding: 14px 22px; }
+.wcl-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.wcl-quote-msg { margin: 12px 0 0; font-weight: 700; color: var(--wcl-primary); }
+.wcl-quote-msg.is-err { color: #c0392b; }
+
+/* ---------- Footer (navy đậm) ---------- */
+.wcl-footer { border-top: 0; font-size: 13px; }
+.wcl-footer .wcl-logo-text b { color: #fff; }
+.wcl-footer h4 { text-transform: uppercase; color: #fff; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .wcl-hero .wcl-container.wcl-hero-grid { grid-template-columns: 1fr; padding-bottom: 55px; }
+  .wcl-finder { display: none; }
+  .wcl-lead-grid { grid-template-columns: 1fr; gap: 30px; }
+  .wcl-section { padding: 48px 0; }
+}
+@media (max-width: 768px) {
+  /* Thẻ danh mục ("Dòng xe nổi bật"): 1 HÀNG, thấy 2 thẻ/lần, phần còn lại cuộn ngang + nút ‹ › (WCL2.8).
+     Dải flex + `contain: paint` + ẩn thanh cuộn do `wildcool.css` (≤768px) lo; skin chỉ đổi gap + bề rộng thẻ
+     (2 thẻ = trừ 1 khe gap 12px). Nút ‹ › KHÔNG ẩn nữa. */
+  .wcl-cats, .wcl-cats--cols-6, .wcl-cats--cols-4, .wcl-cats--cols-3, .wcl-cats--horizontal { gap: 12px; }
+  .wcl-cats .wcl-cat, .wcl-cats--horizontal .wcl-cat { flex: 0 0 calc((100% - 12px) / 2); min-height: 190px; }
+  .wcl-cat-overlay { padding: 16px; }
+  .wcl-cat-overlay b { font-size: 16px; }
+  /* Thông số trong thẻ hẹp: nhãn trên, giá trị dưới (tránh xuống dòng lộn xộn) */
+  .wcl-card-spec { flex-direction: column; gap: 2px; padding: 9px 0; }
+  .wcl-card-spec strong { text-align: left; }
+  /* Tải trọng: nhãn + giá trị cùng 1 dòng; Thùng xe giữ xếp dọc vì chuỗi kích thước dài */
+  /* flex-wrap: giá trị quá dài (VD "1.490/1.990 (kg)") tự rớt xuống dòng dưới, canh trái như Thùng xe */
+  .wcl-card-spec--inline { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 6px; }
+  .wcl-card-spec--inline strong { text-align: right; }
+  /* Thẻ sản phẩm mobile: thu padding thân thẻ cho gọn */
+  .wcl-card-body { padding: 10px; gap: 0; }
+}
+@media (max-width: 560px) {
+  /* Bỏ min-height 520px (hero căn đáy ⇒ để khoảng trống lớn phía trên chữ) + giảm padding-top 80→36px */
+  .wcl-hero { min-height: 0; }
+  .wcl-hero .wcl-container.wcl-hero-grid { padding-top: 36px; }
+  .wcl-hero h1 { font-size: 40px; }
+  .wcl-features { margin-top: -25px; }
+  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head .wcl-link-more { position: static; }
+}
+
+/* Mobile: nút pill "Xem thêm →" — rule skin `.wcl a.wcl-link-more` (0,2,1) đè rule mobile (0,2,0) làm chữ xanh trùng nền xanh (không thấy chữ).
+   Specificity (0,3,1) để thắng, đưa chữ về `--wcl-on-primary` + cỡ 14px. */
+@media (max-width: 768px) {
+  .wcl .wcl-section-head a.wcl-link-more { color: var(--wcl-on-primary); font-size: 14px; }
+}
+
+/* Ô chọn (select): mũi tên tự vẽ, cách mép phải 16px (mũi tên gốc của trình duyệt dính sát cạnh phải) */
+.wcl-finder select,
+.wcl-quote select {
+  -webkit-appearance: none; appearance: none;
+  padding-right: 44px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23102d56' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
+/* Tiêu đề form báo giá (icon + chữ) — dùng cho cả form trang chủ lẫn popup #popup-tu-van; nút "Hoặc gọi ngay" nằm ở cột trái khối tư vấn trang chủ */
+.wcl-quote__title { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 16px; font-weight: 700; letter-spacing: .3px; color: var(--wcl-navy); }
+.wcl-quote__title-ic { flex: none; width: 22px; height: 22px; color: var(--wcl-gold); }
+.wcl-lead .wcl-lead-call { margin-top: 12px; }
+
+/* Trang chi tiết SP: `.wcl-section { padding: 70px 0 }` ở trên đè `.wcl-single-section { padding: 28px 0 0 }` của wildcool.css
+   → khoảng trống ~70px phía trên breadcrumb. Chỉ trả lại phần ĐỈNH (đáy giữ nguyên để không đổi khoảng cách tới khối "Sản phẩm tương tự"). */
+.wcl-section.wcl-single-section { padding-top: 20px; }

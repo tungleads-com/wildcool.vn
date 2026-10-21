@@ -1,0 +1,52 @@
+/* WCL2.4 + WCL2.5 — giao diện repeater "Thêm danh mục" trong Customizer */
+.wcl-blocks__list { margin: 8px 0 10px; }
+.wcl-block-row {
+  border: 1px solid #dcdcde; border-radius: 4px; background: #fff;
+  margin-bottom: 8px; padding: 0 0 8px;
+}
+.wcl-block-row--tpl { display: none; }
+.wcl-block-row.ui-sortable-helper { box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+.wcl-block-row.ui-sortable-placeholder { visibility: visible !important; background: #f6f7f7; border: 1px dashed #c3c4c7; }
+
+.wcl-block-row__head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; background: #f6f7f7; border-bottom: 1px solid #dcdcde; border-radius: 3px 3px 0 0;
+}
+.wcl-block-row__handle { color: #8c8f94; cursor: grab; font-size: 15px; line-height: 1; }
+.wcl-block-row__handle:hover { color: #2271b1; }
+.wcl-block-row__name { font-weight: 600; }
+.wcl-block-row__remove {
+  margin-left: auto; color: #b32d2e; text-decoration: none;
+  font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer;
+}
+.wcl-block-row__remove:hover { color: #8a2424; }
+
+.wcl-block-row__fields { padding: 8px 10px 0; }
+.wcl-block-field { display: block; margin-bottom: 8px; }
+.wcl-block-field > span { display: block; font-size: 12px; color: #646970; margin-bottom: 3px; }
+.wcl-block-field select,
+.wcl-block-field input[type="text"],
+.wcl-block-field input[type="number"] { width: 100%; }
+.wcl-block-field-row { display: grid; grid-template-columns: 1fr 90px 1fr; gap: 8px; }
+.wcl-blocks__add { margin-bottom: 6px !important; }
+
+/* WCL2.7 — picker "Sản phẩm ưu tiên" */
+.wcl-block-products { border-top: 1px dashed #dcdcde; margin-top: 8px; padding: 8px 10px 0; }
+.wcl-block-products__toggle { font-weight: 600; text-decoration: none; }
+.wcl-block-products__count { color: #646970; font-weight: 400; }
+.wcl-block-products__panel { margin-top: 6px; }
+.wcl-block-products__status { margin: 0 0 6px; color: #646970; font-size: 12px; }
+.wcl-block-products__list {
+  max-height: 240px; overflow-y: auto;
+  margin: 0; padding: 0; list-style: none;
+  border: 1px solid #dcdcde; border-radius: 4px; background: #fff;
+}
+.wcl-block-products__item {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0; padding: 6px 8px; border-bottom: 1px solid #f0f0f1; font-size: 12.5px;
+}
+.wcl-block-products__item:last-child { border-bottom: 0; }
+.wcl-block-products__label { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
+.wcl-block-products__handle { color: #8c8f94; cursor: grab; }
+.wcl-block-products__item.ui-sortable-helper { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .16); }
+.wcl-block-products__item.ui-sortable-placeholder { visibility: visible !important; background: #f6f7f7; border: 1px dashed #c3c4c7; }
