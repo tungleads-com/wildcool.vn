@@ -1,0 +1,24 @@
+/* TTHN1.9 — giao diện repeater “Chi nhánh & Hotline” trong Customizer */
+.tthn-branches__list { margin: 8px 0 10px; }
+.tthn-branch-row {
+  display: grid; grid-template-columns: 14px 1fr 1fr 22px; gap: 6px; align-items: center;
+  border: 1px solid #dcdcde; border-radius: 4px; background: #fff;
+  margin-bottom: 6px; padding: 6px 8px;
+}
+.tthn-branch-row--tpl { display: none; }
+.tthn-branch-row.ui-sortable-helper { box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+.tthn-branch-row.ui-sortable-placeholder { visibility: visible !important; background: #f6f7f7; border: 1px dashed #c3c4c7; }
+.tthn-branch-row__handle { color: #8c8f94; cursor: grab; font-size: 15px; line-height: 1; }
+.tthn-branch-row__handle:hover { color: #2271b1; }
+.tthn-branch-row input[type="text"], .tthn-branch-row select { width: 100%; max-width: 100%; }
+.tthn-branch-row__remove {
+  color: #b32d2e; text-decoration: none; text-align: center;
+  font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer;
+}
+.tthn-branch-row__remove:hover { color: #8a2424; }
+.tthn-branches__add { margin-bottom: 6px !important; }
+/* Khung hẹp (Customizer trên tablet/mobile): xếp tên + số thành 2 hàng cho dễ nhập. */
+@media (max-width: 782px) {
+  .tthn-branch-row { grid-template-columns: 14px 1fr 22px; }
+  .tthn-branch-row [data-field] + [data-field] { grid-column: 2 / 3; }
+}

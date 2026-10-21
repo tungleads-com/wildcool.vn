@@ -1,0 +1,9 @@
+# Plugin button-call-zalo-tungleads — repo riêng (site thacotaihanoi.vn)
+.DS_Store
+*.log
+*.bak
+*.bak-*
+# Bí mật — KHÔNG bao giờ commit
+.env
+.env.local
+.env.*.local

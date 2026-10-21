@@ -1,0 +1,22 @@
+/* TTHN1.8 — giao diện control "bật/tắt + kéo thả thứ tự mục header" trong Customizer.
+   Cố tình dùng lại đúng ngôn ngữ thị giác của control danh mục (TTHN2.6) để quen mắt. */
+.tthn-horder {
+  margin: 8px 0 0; padding: 0; list-style: none;
+  border: 1px solid #dcdcde; border-radius: 4px; background: #fff;
+}
+.tthn-horder__item {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0; padding: 7px 10px; border-bottom: 1px solid #f0f0f1; background: #fff;
+}
+.tthn-horder__item:last-child { border-bottom: 0; }
+.tthn-horder__item.ui-sortable-helper { box-shadow: 0 2px 8px rgba(0, 0, 0, .18); border-radius: 4px; }
+.tthn-horder__item.ui-sortable-placeholder { visibility: visible !important; background: #f6f7f7; border: 1px dashed #c3c4c7; }
+.tthn-horder__label { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
+.tthn-horder__name { font-weight: 600; }
+.tthn-horder__hint { color: #646970; font-size: 12px; }
+.tthn-horder__handle {
+  flex: 0 0 auto; color: #8c8f94; cursor: grab; font-size: 15px; line-height: 1;
+  padding: 2px 4px; border-radius: 3px;
+}
+.tthn-horder__handle:hover { background: #f0f0f1; color: #2271b1; }
+.tthn-horder_off .tthn-horder__name { color: #8c8f94; font-weight: 500; }

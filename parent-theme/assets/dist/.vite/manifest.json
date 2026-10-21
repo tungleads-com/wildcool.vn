@@ -1,0 +1,20 @@
+{
+  "main.js": {
+    "file": "assets/main-BGn4FVZK.js",
+    "name": "main",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/main-P1RNaEWz.css"
+    ]
+  },
+  "woocommerce.js": {
+    "file": "assets/woocommerce-CNUWK9ml.js",
+    "name": "woocommerce",
+    "src": "woocommerce.js",
+    "isEntry": true,
+    "css": [
+      "assets/woocommerce-D8fxgngp.css"
+    ]
+  }
+}

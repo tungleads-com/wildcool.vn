@@ -1,0 +1,97 @@
+# CI của MONOREPO — chạy ở GỐC repo (GitHub Actions CHỈ đọc `.github/workflows` ở gốc).
+#
+# ⚠️ Vì sao file này phải nằm ở GỐC (2026-10-12): workflow cũ nằm trong `parent-theme/.github/workflows/ci.yml`
+# — trong monorepo GitHub **không bao giờ** đọc tới ⇒ toàn bộ phpcs/phpstan/eslint/stylelint/prettier/build
+# đã KHÔNG chạy lần nào. File cũ vẫn giữ nguyên để tự sống lại khi `parent-theme/` được tách thành repo riêng
+# (luật: có site thứ 2 dùng parent ⇒ `git subtree split`).
+#
+# 3 job: cú pháp toàn monorepo (nhanh, không cần cài gì) · parent theme PHP (phpcs+phpstan) ·
+# parent theme assets (eslint+stylelint+prettier+build). Child theme + 2 plugin hiện chỉ có kiểm cú pháp
+# (không có bộ lint riêng) — muốn chặt hơn thì thêm phpcs cho `plugin-tien-ich`/`plugin-zalo` sau.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    name: Cú pháp — PHP + JS (cả monorepo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: php -l — mọi file PHP đã commit (bỏ vendor của parent)
+        run: |
+          fail=0
+          count=0
+          while read -r f; do
+            count=$((count + 1))
+            php -l "$f" > /dev/null || { echo "::error file=$f::lỗi cú pháp PHP"; fail=1; }
+          done < <(git ls-files '*.php' | grep -v '^parent-theme/vendor/')
+          echo "Đã kiểm $count file PHP"
+          exit "$fail"
+      - name: node --check — JS của child theme + 2 plugin (vanilla, không phải ES module)
+        run: |
+          fail=0
+          count=0
+          while read -r f; do
+            count=$((count + 1))
+            node --check "$f" || { echo "::error file=$f::lỗi cú pháp JS"; fail=1; }
+          done < <(git ls-files '*.js' | grep -E '^(child-theme-thacotaihanoi|plugin-tien-ich|plugin-zalo)/')
+          echo "Đã kiểm $count file JS"
+          exit "$fail"
+      - name: Plugin security regressions (no database or mail)
+        run: php tests/plugin-security.php
+
+  parent-theme-php:
+    name: Parent theme — phpcs + phpstan
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: parent-theme
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+          coverage: none
+      - run: composer install --no-progress --prefer-dist
+      - run: composer run lint
+      - run: composer run analyze
+
+  parent-theme-assets:
+    name: Parent theme — eslint + stylelint + prettier + build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: parent-theme
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: parent-theme/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: npm run format:check
+      - run: npm run build
+      - name: Vite origin allowlist
+        run: node ../tests/vite-security.mjs
+      - name: assets/dist phải khớp bản đã commit (deploy không cần Node)
+        run: |
+          if ! git diff --exit-code -- assets/dist; then
+            echo "::error::Bundle trong assets/dist lệch với nguồn — chạy 'npm run build' trong parent-theme/ rồi commit lại."
+            exit 1
+          fi

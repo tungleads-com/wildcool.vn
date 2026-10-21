@@ -1,0 +1,6 @@
+# Môi trường local (WordPress core + docker) — không thuộc repo
+/wordpress/
+/.env
+# Script deploy chứa quy trình/SSH production — KHÔNG commit (repo có thể public)
+/deploy-thacotaihanoi.sh
+.DS_Store

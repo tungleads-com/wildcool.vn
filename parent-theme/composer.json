@@ -1,0 +1,37 @@
+{
+    "name": "tungleads/tungleads-theme",
+    "description": "TLA Theme — WordPress classic + theme.json hybrid PARENT theme (child theme mỏng cho mỗi site khách). Composer chỉ cho autoload PSR-4 + dev tools.",
+    "type": "wordpress-theme",
+    "license": "GPL-2.0-or-later",
+    "version": "0.1.2",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "squizlabs/php_codesniffer": "^3.10",
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpstan/phpstan": "^2.2",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "phpstan/extension-installer": "^1.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "TL\\Theme\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "scripts": {
+        "lint": "phpcs -q",
+        "lint:fix": "phpcbf",
+        "analyze": "phpstan analyse --memory-limit=1G"
+    }
+}

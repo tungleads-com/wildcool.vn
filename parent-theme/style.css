@@ -1,0 +1,16 @@
+/*
+Theme Name: TLA Theme
+Theme URI: https://www.tungleads.com/
+Author: Tùng Lê Ads
+Author URI: https://tungleads.com/
+Description: WordPress classic + theme.json hybrid PARENT theme. Feature Registry + Site Mode, WooCommerce Blocks-first. Mỗi site khách dùng 1 child theme mỏng.
+Version: 0.1.2
+Requires at least: 6.5
+Tested up to: 6.7
+Requires PHP: 8.2
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: tungleads-theme
+*/
+
+/* Runtime CSS được build bằng Vite và enqueue từ assets/dist. File này chỉ giữ header theme. */
