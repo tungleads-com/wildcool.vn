@@ -62,7 +62,36 @@ $wcl_cats_title = trim( (string) get_theme_mod( 'wcl_cats_title' ) );
 ?>
 <main id="main">
 
-	<!-- HERO -->
+	<?php
+	/* WCL2.13 — banner slide đầu trang: Customizer → "Trang chủ …" → "Banner slide …". Không slide nào có ảnh ⇒ không in. */
+	$wcl_slides = wcl_banner_slides();
+	if ( $wcl_slides ) :
+		$wcl_n = count( $wcl_slides );
+		?>
+		<section class="wcl-banner" aria-label="<?php esc_attr_e( 'Banner', 'tungleads-theme' ); ?>" data-autoplay="<?php echo get_theme_mod( 'wcl_banner_autoplay', true ) ? 5 : 0; ?>">
+			<div class="wcl-banner__track">
+				<?php foreach ( $wcl_slides as $wcl_i => $wcl_s ) : ?>
+					<div class="wcl-banner__slide" role="group" aria-label="<?php echo esc_attr( ( $wcl_i + 1 ) . ' / ' . $wcl_n ); ?>">
+						<?php if ( '' !== $wcl_s['url'] ) : ?><a href="<?php echo esc_url( $wcl_s['url'] ); ?>"><?php endif; ?>
+						<img src="<?php echo esc_url( $wcl_s['img'] ); ?>" alt="<?php echo esc_attr( $wcl_s['alt'] ); ?>" decoding="async"<?php echo 0 === $wcl_i ? ' fetchpriority="high"' : ' loading="lazy"'; ?>>
+						<?php if ( '' !== $wcl_s['url'] ) : ?></a><?php endif; ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( $wcl_n > 1 ) : ?>
+				<button type="button" class="wcl-banner__btn wcl-banner__btn--prev" aria-label="<?php esc_attr_e( 'Slide trước', 'tungleads-theme' ); ?>">‹</button>
+				<button type="button" class="wcl-banner__btn wcl-banner__btn--next" aria-label="<?php esc_attr_e( 'Slide sau', 'tungleads-theme' ); ?>">›</button>
+				<div class="wcl-banner__dots">
+					<?php foreach ( $wcl_slides as $wcl_i => $wcl_s ) : ?>
+						<button type="button" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: số slide */ __( 'Chuyển tới slide %d', 'tungleads-theme' ), $wcl_i + 1 ) ); ?>"></button>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</section>
+	<?php endif; ?>
+
+	<!-- HERO (Customizer: wcl_hero_on) -->
+	<?php if ( get_theme_mod( 'wcl_hero_on', true ) ) : ?>
 	<section class="wcl-hero<?php echo $wcl_hero_img ? ' has-img' : ''; ?>">
 		<?php if ( $wcl_hero_img ) : ?>
 			<img class="wcl-hero-bg" src="<?php echo esc_url( $wcl_hero_img ); ?>" alt="" fetchpriority="high" decoding="async">
@@ -92,8 +121,8 @@ $wcl_cats_title = trim( (string) get_theme_mod( 'wcl_cats_title' ) );
 			</div>
 			<?php if ( $wcl_finder_cats && function_exists( 'wc_get_page_permalink' ) ) : ?>
 				<form class="wcl-finder" method="get" action="<?php echo esc_url( $wcl_shop ); ?>" role="search">
-					<span class="wcl-hero-badge"><?php esc_html_e( 'Tìm chiếc xe phù hợp', 'tungleads-theme' ); ?></span>
-					<h2><?php esc_html_e( 'Bạn cần chở gì?', 'tungleads-theme' ); ?></h2>
+					<span class="wcl-hero-badge"><?php esc_html_e( 'Tìm sản phẩm phù hợp', 'tungleads-theme' ); ?></span>
+					<h2><?php esc_html_e( 'Bạn cần sản phẩm gì?', 'tungleads-theme' ); ?></h2>
 					<label class="screen-reader-text" for="wcl-finder-cat"><?php esc_html_e( 'Chọn nhu cầu sử dụng', 'tungleads-theme' ); ?></label>
 					<select id="wcl-finder-cat" name="product_cat">
 						<option value=""><?php esc_html_e( 'Chọn nhu cầu sử dụng', 'tungleads-theme' ); ?></option>
@@ -113,6 +142,7 @@ $wcl_cats_title = trim( (string) get_theme_mod( 'wcl_cats_title' ) );
 			<?php endif; ?>
 		</div>
 	</section>
+	<?php endif; ?>
 
 	<!-- FEATURES -->
 	<div class="wcl-container<?php echo esc_attr( wcl_device_class( 'wcl_features_device' ) ); ?>">

@@ -49,6 +49,7 @@
 | `WCL2.10` | 4 cụm nội dung nổi bật trên trang chủ | `.ai/FEATURE_MAP.md` → `### WCL2.10` |
 | `WCL2.11` | Form “Nhận báo giá” cuối trang chủ (lưu lead + email) | `.ai/FEATURE_MAP.md` → dòng `WCL2.11` |
 | `WCL2.12` | Chọn thiết bị hiển thị (mọi thiết bị · desktop & tablet · mobile) cho 4 cụm nổi bật / khối tab SP / danh mục nổi bật | `.ai/FEATURE_MAP.md` → dòng `WCL2.12` |
+| `WCL2.13` | Banner slide đầu trang chủ (tối đa 5 slide, quản trị ở Customizer) | `.ai/FEATURE_MAP.md` → dòng `WCL2.13` |
 | `WCL3.1` | Trang danh mục / cửa hàng | `.ai/FEATURE_MAP.md` → `### WCL3.1` |
 | `WCL3.2` | Chi tiết sản phẩm | `.ai/FEATURE_MAP.md` → `### WCL3.2` |
 | `WCL3.3` | Đặt hàng nhanh | `.ai/FEATURE_MAP.md` → `### WCL3.3` |

@@ -96,7 +96,7 @@ $wcl_html = wcl_header_html();
 		<div class="wcl-header-cta">
 			<form id="wcl-search" class="wcl-search wcl-hitem wcl-hitem--search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<label class="screen-reader-text" for="wcl-search-input"><?php esc_html_e( 'Tìm sản phẩm', 'tungleads-theme' ); ?></label>
-				<input id="wcl-search-input" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Tìm xe tải theo tên, mã…', 'tungleads-theme' ); ?>" autocomplete="off" autocapitalize="off" spellcheck="false">
+				<input id="wcl-search-input" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Tìm theo tên, mã...', 'tungleads-theme' ); ?>" autocomplete="off" autocapitalize="off" spellcheck="false">
 				<?php /* Chỉ tìm trong sản phẩm — site bán xe tải, khách gõ vào đây là muốn tìm sản phẩm */ ?>
 				<input type="hidden" name="post_type" value="product">
 				<button type="submit" aria-label="<?php esc_attr_e( 'Tìm kiếm', 'tungleads-theme' ); ?>">

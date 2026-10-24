@@ -612,7 +612,7 @@ body.wcl .star-rating { color: var(--wcl-star); }
   .wcl-cats--horizontal {
     display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch; contain: paint; padding: 8px 0;
-    scrollbar-width: none; -ms-overflow-style: none;
+    scrollbar-width: none;
   }
   .wcl-cats::-webkit-scrollbar { display: none; }
   .wcl-cats .wcl-cat,
@@ -1514,13 +1514,14 @@ body.wcl main#main { padding-block: 0; }
 }
 body.wcl .wcl-price-off .woocommerce-Price-amount.amount { font-weight: 700; color: inherit; }
 
-/* Mô tả ngắn — hộp nổi bật, hiện đầy đủ (2026-10-10 Tùng: bỏ nút Xem thêm / Thu gọn) */
+/* Mô tả ngắn — hộp nổi bật, hiện đủ nội dung (không thu gọn) */
 .woocommerce div.product .summary .wcl-short-desc {
   margin: 4px 0 22px; padding: 16px 18px;
   background: var(--wcl-surface); border-left: 3px solid var(--wcl-primary);
   border-radius: var(--wcl-radius-sm);
 }
 .wcl-short-desc__body { color: var(--wcl-text); font-size: 15px; line-height: 1.75; }
+.wcl-short-desc__body p:last-child { margin-bottom: 0; }
 .woocommerce div.product .summary .product_meta {
   font-size: 13.5px; color: var(--wcl-muted); display: grid; gap: 6px;
   border-top: 1px dashed var(--wcl-line); padding-top: 14px; margin-top: 4px;
@@ -1583,6 +1584,8 @@ body.wcl .wcl-price-off .woocommerce-Price-amount.amount { font-weight: 700; col
   height: 54px; padding: 10px; border-radius: var(--wcl-radius-sm);
   font-weight: 700; font-size: 14.5px; letter-spacing: .2px; transition: background .18s ease;
 }
+/* WCL3.18 — chỉ còn 1 trong 2 nút Gọi / Zalo ⇒ nút đó chiếm cả hàng. */
+.wcl-contact-btn--call:not(:has(+ .wcl-contact-btn--zalo)), .wcl-contact-btn--zalo:first-child { grid-column: 1 / -1; }
 .wcl-contact-btn__ic { flex: 0 0 auto; display: inline-flex; }
 .wcl-contact-btn__ic svg { width: 22px; height: 22px; }
 .wcl-contact-btn--call { background: var(--wcl-accent); }
@@ -3339,3 +3342,28 @@ body.wcl-no-addtocart.woocommerce .wcl-single-layout form.cart .quantity { displ
 /* WCL3.18 — chỉ còn 1 nút trong hàng ⇒ nút đó trải hết 2 cột (rộng bằng lúc hiện cả 2 nút). */
 body.wcl-no-addtocart .wcl-single-layout form.cart .wcl-buynow,
 .woocommerce .wcl-single-layout form.cart:not(:has(.wcl-buynow)) .single_add_to_cart_button { grid-column: 1 / -1; }
+
+/* ---------- WCL2.13 Banner slide đầu trang chủ ---------- */
+.wcl-banner { position: relative; background: var(--wcl-surface); }
+.wcl-banner__track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.wcl-banner__track::-webkit-scrollbar { display: none; }
+.wcl-banner__slide { flex: 0 0 100%; scroll-snap-align: start; }
+.wcl-banner__slide a { display: block; }
+.wcl-banner__slide img { display: block; width: 100%; aspect-ratio: 1680 / 560; object-fit: cover; }
+.wcl-banner__btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 42px; height: 42px; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .45); color: #fff; font-size: 28px; line-height: 1; cursor: pointer;
+}
+.wcl-banner__btn:hover { background: rgba(0, 0, 0, .7); }
+.wcl-banner__btn--prev { left: 12px; }
+.wcl-banner__btn--next { right: 12px; }
+.wcl-banner__dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 8px; }
+.wcl-banner__dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .6); cursor: pointer; }
+.wcl-banner__dots button.is-active { background: var(--wcl-primary); }
+@media (max-width: 768px) {
+  .wcl-banner__btn { display: none; }
+}

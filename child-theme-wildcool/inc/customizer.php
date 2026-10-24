@@ -1802,7 +1802,7 @@ add_action(
 );
 
 /**
- * WCL3.18 — Bật/tắt 2 nút mua hàng ở trang chi tiết SP: "Thêm vào giỏ hàng" và "Đặt hàng nhanh".
+ * WCL3.18 — Bật/tắt các nút ở trang chi tiết SP: "Thêm vào giỏ hàng", "Đặt hàng nhanh", "Gọi ngay", "Chat Zalo", "Yêu cầu báo giá".
  */
 add_action(
 	'customize_register',
@@ -1811,13 +1811,16 @@ add_action(
 			'wcl_single_buttons',
 			array(
 				'title'       => __( 'Trang sản phẩm — Nút mua hàng', 'tungleads-theme' ),
-				'description' => __( 'Bật/tắt nút ở trang chi tiết sản phẩm. Nút Gọi / Zalo không bị ảnh hưởng.', 'tungleads-theme' ),
+				'description' => __( 'Bật/tắt từng nút ở trang chi tiết sản phẩm.', 'tungleads-theme' ),
 				'priority'    => 28,
 			)
 		);
 		$wcl_opts = array(
 			'wcl_single_show_cart'  => __( 'Hiện nút "Thêm vào giỏ hàng" (kèm ô số lượng)', 'tungleads-theme' ),
 			'wcl_single_show_order' => __( 'Hiện nút "Đặt hàng nhanh"', 'tungleads-theme' ),
+			'wcl_single_show_call'  => __( 'Hiện nút "Gọi ngay"', 'tungleads-theme' ),
+			'wcl_single_show_zalo'  => __( 'Hiện nút "Chat Zalo"', 'tungleads-theme' ),
+			'wcl_single_show_quote' => __( 'Hiện nút "Yêu cầu báo giá" (tư vấn)', 'tungleads-theme' ),
 		);
 		foreach ( $wcl_opts as $wcl_id => $wcl_label ) {
 			$wp_customize->add_setting(

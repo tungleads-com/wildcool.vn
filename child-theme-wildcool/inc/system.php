@@ -53,7 +53,7 @@ function wcl_inline_search_form( string $post_type = 'product' ): void {
 	?>
 	<form class="wcl-search wcl-inline-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 		<label class="screen-reader-text" for="<?php echo esc_attr( $wcl_uid ); ?>"><?php esc_html_e( 'Tìm sản phẩm', 'tungleads-theme' ); ?></label>
-		<input id="<?php echo esc_attr( $wcl_uid ); ?>" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Nhập tên xe, mã sản phẩm…', 'tungleads-theme' ); ?>" autocomplete="off" autocapitalize="off" spellcheck="false">
+		<input id="<?php echo esc_attr( $wcl_uid ); ?>" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Tìm theo tên, mã...', 'tungleads-theme' ); ?>" autocomplete="off" autocapitalize="off" spellcheck="false">
 		<?php if ( '' !== $post_type ) : ?>
 			<input type="hidden" name="post_type" value="<?php echo esc_attr( $post_type ); ?>">
 		<?php endif; ?>

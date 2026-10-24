@@ -403,7 +403,7 @@ add_action( 'wp_head', 'wcl_footer_style', 100 );
  * @package TL\Theme\WCL
  */
 function wcl_hero_preload(): void {
-	if ( ! is_front_page() ) {
+	if ( ! is_front_page() || ! get_theme_mod( 'wcl_hero_on', true ) ) {
 		return;
 	}
 
@@ -460,6 +460,11 @@ add_action(
 				file_exists( $wcl_scroller_js ) ? (string) filemtime( $wcl_scroller_js ) : wp_get_theme()->get( 'Version' ),
 				true
 			);
+		}
+
+		if ( is_front_page() && wcl_banner_slides() ) {
+			// WCL2.13 — banner slide đầu trang chủ.
+			wp_enqueue_script( 'wcl-banner-slider', get_stylesheet_directory_uri() . '/assets/banner-slider.js', array(), (string) filemtime( get_stylesheet_directory() . '/assets/banner-slider.js' ), true );
 		}
 
 		if ( is_front_page() ) {
@@ -636,6 +641,58 @@ add_action(
 		);
 	}
 );
+
+/**
+ * WCL2.13 — Banner slide đầu trang chủ: tối đa 5 slide (ảnh + link + mô tả ảnh) + bật/tắt tự chạy (5 giây/slide).
+ * Nằm trong section `wcl_home` ("Trang chủ …"). Slide không có ảnh thì bỏ qua; không slide nào ⇒ không in khối.
+ */
+const WCL_BANNER_MAX = 5;
+
+add_action(
+	'customize_register',
+	static function ( \WP_Customize_Manager $wp_customize ): void {
+		foreach ( array( 'wcl_hero_on' => 'Hero (cụm nội dung đầu trang) — hiển thị', 'wcl_banner_on' => 'Banner slide — hiển thị' ) as $wcl_id => $wcl_label ) {
+			$wp_customize->add_setting( $wcl_id, array( 'default' => true, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
+			$wp_customize->add_control( $wcl_id, array( 'section' => 'wcl_home', 'label' => $wcl_label, 'type' => 'checkbox' ) );
+		}
+		$wp_customize->add_setting( 'wcl_banner_autoplay', array( 'default' => true, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
+		$wp_customize->add_control(
+			'wcl_banner_autoplay',
+			array(
+				'section' => 'wcl_home',
+				'label'   => __( 'Banner slide — tự động chuyển slide', 'tungleads-theme' ),
+				'type'    => 'checkbox',
+			)
+		);
+		for ( $i = 1; $i <= WCL_BANNER_MAX; $i++ ) {
+			$wp_customize->add_setting( "wcl_banner_{$i}_img", array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
+			$wp_customize->add_control( new \WP_Customize_Image_Control( $wp_customize, "wcl_banner_{$i}_img", array( 'section' => 'wcl_home', 'label' => sprintf( 'Banner slide %d — ảnh (khuyên dùng 1680×560)', $i ) ) ) );
+			foreach ( array( 'url' => array( 'link (trống = không bấm được)', 'url', 'esc_url_raw' ), 'alt' => array( 'mô tả ảnh (SEO/trợ năng)', 'text', 'sanitize_text_field' ) ) as $wcl_k => $wcl_f ) {
+				$wp_customize->add_setting( "wcl_banner_{$i}_{$wcl_k}", array( 'default' => '', 'sanitize_callback' => $wcl_f[2] ) );
+				$wp_customize->add_control( "wcl_banner_{$i}_{$wcl_k}", array( 'section' => 'wcl_home', 'label' => sprintf( 'Banner slide %d — %s', $i, $wcl_f[0] ), 'type' => $wcl_f[1] ) );
+			}
+		}
+	}
+);
+
+/** WCL2.13 — Các slide có ảnh: [ ['img' => url, 'url' => link, 'alt' => text], … ]. */
+function wcl_banner_slides(): array {
+	$wcl_slides = array();
+	if ( ! get_theme_mod( 'wcl_banner_on', true ) ) {
+		return $wcl_slides;
+	}
+	for ( $i = 1; $i <= WCL_BANNER_MAX; $i++ ) {
+		$wcl_img = trim( (string) get_theme_mod( "wcl_banner_{$i}_img" ) );
+		if ( '' !== $wcl_img ) {
+			$wcl_slides[] = array(
+				'img' => $wcl_img,
+				'url' => trim( (string) get_theme_mod( "wcl_banner_{$i}_url" ) ),
+				'alt' => trim( (string) get_theme_mod( "wcl_banner_{$i}_alt" ) ),
+			);
+		}
+	}
+	return $wcl_slides;
+}
 
 /**
  * In 1 card sản phẩm theo markup .wcl-card. Dùng ở các khối trang chủ.

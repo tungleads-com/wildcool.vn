@@ -88,7 +88,7 @@ function tlpi_form_defaults(): array {
 				'key'         => 'model',
 				'type'        => 'select',
 				'label'       => 'Dòng xe quan tâm',
-				'placeholder' => 'Chọn dòng xe quan tâm',
+				'placeholder' => 'Chọn sản phẩm quan tâm?',
 				'required'    => 0,
 				'options'     => '',
 				'source'      => 'product_cat',

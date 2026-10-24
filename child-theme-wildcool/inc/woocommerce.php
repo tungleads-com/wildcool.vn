@@ -539,7 +539,7 @@ function wcl_single_close(): void {
 	$tel  = wcl_hotline_tel();
 	$disp = wcl_hotline_display();
 	echo '<section class="wcl-section alt"><div class="wcl-container"><div class="wcl-cta"><div>';
-	echo '<h3>' . esc_html__( 'Cần tư vấn chọn xe tải phù hợp?', 'tungleads-theme' ) . '</h3>';
+	echo '<h3>' . esc_html__( 'Bạn cần tư vấn chọn sản phẩm phù hợp?', 'tungleads-theme' ) . '</h3>';
 	echo '<p>' . esc_html__( 'Đội ngũ Bếp Công Nghiệp Wildcool sẵn sàng tư vấn, báo giá và hỗ trợ trả góp miễn phí.', 'tungleads-theme' ) . '</p>';
 	echo '</div>';
 	if ( '' !== $disp ) { // Chưa nhập hotline ⇒ không in nút gọi.
@@ -643,7 +643,8 @@ add_filter(
 function wcl_single_description_tab(): void {
 	ob_start();
 	the_content();
-	$wcl_html = trim( (string) ob_get_clean() );
+	// force_balance_tags: mô tả nhập/cắt dở còn thẻ chưa đóng (VD `<p>` cuối bài) sẽ làm trình duyệt đóng sớm khối này ⇒ nút + script bị đẩy ra ngoài, nút không chạy.
+	$wcl_html = force_balance_tags( trim( (string) ob_get_clean() ) );
 	if ( '' === $wcl_html ) {
 		return;
 	}
@@ -662,12 +663,19 @@ function wcl_single_description_tab(): void {
 	var btn  = box && box.querySelector('.wcl-shop-desc__toggle');
 	var body = box && box.querySelector('.wcl-shop-desc__body');
 	if (!btn || !body) { return; }
-	// Nội dung vốn ngắn hơn mức thu gọn → không cần nút (giống WCL3.2).
-	if (body.scrollHeight <= body.clientHeight + 4) { btn.hidden = true; return; }
+	// Đo lại khi tải xong ảnh/font và khi đổi cỡ cửa sổ. Panel đang ẩn (đứng ở tab khác ⇒ clientHeight = 0) thì chưa kết luận, để nút hiện.
+	function check() {
+		if (box.classList.contains('is-open') || !body.clientHeight) { return; }
+		btn.hidden = body.scrollHeight <= body.clientHeight + 4;
+	}
 	btn.addEventListener('click', function () {
 		var open = box.classList.toggle('is-open');
 		btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		if (!open) { check(); }
 	});
+	check();
+	window.addEventListener('load', check);
+	window.addEventListener('resize', check);
 })();
 </script>
 	<?php
@@ -768,7 +776,7 @@ function wcl_single_spec_table(): void {
 }
 
 /**
- * WCL3.2 — Mô tả ngắn: hộp nổi bật, thu gọn sẵn + nút Xem thêm / Thu gọn.
+ * WCL3.2 — Mô tả ngắn: hộp nổi bật, hiện đủ nội dung (không thu gọn, không nút Xem thêm).
  * Thay `woocommerce_template_single_excerpt`. Giữ class gốc để CSS/JS khác không vỡ.
  */
 function wcl_single_short_desc(): void {
@@ -779,7 +787,7 @@ function wcl_single_short_desc(): void {
 	}
 
 	echo '<div class="wcl-short-desc woocommerce-product-details__short-description">'
-		. $html // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		. '<div class="wcl-short-desc__body">' . $html . '</div>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- đã qua filter `woocommerce_short_description`.
 		. '</div>';
 }
 
@@ -792,9 +800,16 @@ function wcl_single_hotline_btn(): void {
 	$ic_phone = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 	$ic_zalo  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
 
+	$show_call  = get_theme_mod( 'wcl_single_show_call', 1 ) && '' !== $disp; // WCL3.18 — tắt trong Customizer.
+	$show_zalo  = get_theme_mod( 'wcl_single_show_zalo', 1 ) && '' !== $disp;
+	$show_quote = get_theme_mod( 'wcl_single_show_quote', 1 );
+	if ( ! $show_call && ! $show_zalo && ! $show_quote ) {
+		return;
+	}
+
 	echo '<div class="wcl-contact-row">';
-	// Chưa nhập hotline ⇒ ẩn nút Gọi + Zalo (Zalo dựng từ số hotline); nút "Yêu cầu báo giá" vẫn in.
-	if ( '' !== $disp ) {
+	// Chưa nhập hotline ⇒ ẩn nút Gọi + Zalo (Zalo dựng từ số hotline).
+	if ( $show_call ) {
 		printf(
 			'<a class="wcl-contact-btn wcl-contact-btn--call" href="tel:%s"><span class="wcl-contact-btn__ic" aria-hidden="true">%s</span><span>%s <span class="wcl-tel-num">%s</span></span></a>',
 			esc_attr( $tel ),
@@ -802,6 +817,8 @@ function wcl_single_hotline_btn(): void {
 			esc_html__( 'Gọi ngay', 'tungleads-theme' ),
 			esc_html( $disp )
 		);
+	}
+	if ( $show_zalo ) {
 		printf(
 			'<a class="wcl-contact-btn wcl-contact-btn--zalo" href="%s" target="_blank" rel="nofollow noopener"><span class="wcl-contact-btn__ic" aria-hidden="true">%s</span><span>%s</span></a>',
 			esc_url( $zalo ),
@@ -810,12 +827,14 @@ function wcl_single_hotline_btn(): void {
 		);
 	}
 	// Hàng 2 của khối liên hệ: "Yêu cầu báo giá" rộng bằng Gọi + Zalo cộng lại (grid-column 1/-1). Mở popup form (JS); tắt JS → về form cuối trang chủ.
-	printf(
-		'<a class="wcl-contact-btn wcl-contact-btn--quote" href="%s" data-wcl-quote-open><span class="wcl-contact-btn__ic" aria-hidden="true">%s</span><span>%s</span></a>',
-		esc_url( home_url( '/#lien-he' ) ),
-		wcl_quote_icon( '' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		esc_html__( 'Yêu cầu báo giá', 'tungleads-theme' )
-	);
+	if ( $show_quote ) {
+		printf(
+			'<a class="wcl-contact-btn wcl-contact-btn--quote" href="%s" data-wcl-quote-open><span class="wcl-contact-btn__ic" aria-hidden="true">%s</span><span>%s</span></a>',
+			esc_url( home_url( '/#lien-he' ) ),
+			wcl_quote_icon( '' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			esc_html__( 'Yêu cầu báo giá', 'tungleads-theme' )
+		);
+	}
 	echo '</div>';
 }
 

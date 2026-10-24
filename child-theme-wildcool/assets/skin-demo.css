@@ -94,7 +94,7 @@ body { font-size: 15px; color: var(--wcl-text); }
 .wcl-finder .wcl-btn { width: 100%; justify-content: center; margin-top: 16px; text-transform: uppercase; font-size: 11px; font-weight: 700; }
 
 /* ---------- Dải 4 cụm tin cậy ---------- */
-.wcl-features { margin-top: -38px; gap: 12px; }
+.wcl-features { margin-top: -20px; gap: 12px; }
 .wcl-feature { border: 0; border-radius: 5px; box-shadow: 0 12px 30px #172b4d18; align-items: center; padding: 20px; }
 .wcl-feature .ic { border-radius: 50%; background: var(--wcl-primary-tint); color: var(--wcl-primary); }
 .wcl-feature b { font-size: 13px; text-transform: uppercase; }
@@ -214,7 +214,7 @@ body { font-size: 15px; color: var(--wcl-text); }
   .wcl-hero { min-height: 0; }
   .wcl-hero .wcl-container.wcl-hero-grid { padding-top: 36px; }
   .wcl-hero h1 { font-size: 40px; }
-  .wcl-features { margin-top: -25px; }
+  .wcl-features { margin-top: 10px; }
   .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head .wcl-link-more { position: static; }
 }
 

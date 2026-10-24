@@ -62,8 +62,8 @@ if ( empty( $wcl_terms ) ) {
 				<img src="<?php echo esc_url( $wcl_src ); ?>" alt="<?php echo esc_attr( $wcl_term->name ); ?>" loading="lazy">
 			<?php endif; ?>
 			<span class="wcl-cat-overlay">
-				<?php if ( $wcl_term->count > 0 ) : // Chip "08 mẫu xe" theo demo (WCL4.2). ?>
-					<span class="wcl-cat-count"><?php echo esc_html( sprintf( /* translators: %s: số mẫu xe, VD 08 */ __( '%s mẫu xe', 'tungleads-theme' ), str_pad( (string) $wcl_term->count, 2, '0', STR_PAD_LEFT ) ) ); ?></span>
+				<?php if ( $wcl_term->count > 0 ) : // Chip "08 sản phẩm" theo demo (WCL4.2). ?>
+					<span class="wcl-cat-count"><?php echo esc_html( sprintf( /* translators: %s: số sản phẩm, VD 08 */ __( '%s sản phẩm', 'tungleads-theme' ), str_pad( (string) $wcl_term->count, 2, '0', STR_PAD_LEFT ) ) ); ?></span>
 				<?php endif; ?>
 				<b><?php echo esc_html( $wcl_term->name ); ?></b>
 				<?php
