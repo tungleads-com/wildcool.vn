@@ -527,6 +527,18 @@ add_action(
 	20
 );
 
+/** <title> trang chủ chỉ lấy "Tên trang web" (Cài đặt → Chung), bỏ "Mô tả ngắn" ⇒ không còn đuôi "- …mô tả dài…". Prio 99 để thắng filter của plugin SEO. */
+add_filter(
+	'document_title_parts',
+	static function ( array $parts ): array {
+		if ( is_front_page() ) {
+			unset( $parts['tagline'] );
+		}
+		return $parts;
+	},
+	99
+);
+
 /**
  * Theme support: `custom-logo` + **`title-tag`**.
  *
