@@ -173,6 +173,7 @@ $wcl_cats_title = trim( (string) get_theme_mod( 'wcl_cats_title' ) );
 	<!-- DANH MỤC -->
 	<section id="dong-xe" class="wcl-section<?php echo esc_attr( wcl_device_class( 'wcl_cats_device' ) ); ?>">
 		<div class="wcl-container">
+			<?php if ( '' !== $wcl_cats_label || '' !== $wcl_cats_title ) : // Cả 2 dòng chữ trống ⇒ không in đầu khối (tránh chừa khoảng trống 34px vô nghĩa). ?>
 			<div class="wcl-section-head">
 				<div>
 					<?php if ( '' !== $wcl_cats_label ) : ?>
@@ -183,6 +184,7 @@ $wcl_cats_title = trim( (string) get_theme_mod( 'wcl_cats_title' ) );
 					<?php endif; ?>
 				</div>
 			</div>
+			<?php endif; ?>
 			<?php get_template_part( 'template-parts/home-categories' ); ?>
 		</div>
 	</section>

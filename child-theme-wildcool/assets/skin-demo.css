@@ -102,6 +102,9 @@ body { font-size: 15px; color: var(--wcl-text); }
 
 /* ---------- Khối + tiêu đề ---------- */
 .wcl-section { padding: 70px 0; }
+/* Khối danh mục nổi bật (#dong-xe, .wcl-cats): khoảng cách trên (tới hàng 4 cụm nổi bật) < dưới (tới khối sản phẩm kế tiếp, vốn có nền khác + đệm 70px riêng) */
+#dong-xe { padding: 44px 0 56px; }
+@media (max-width: 768px) { #dong-xe { padding: 28px 0 36px; } }
 .wcl-section.alt { background: var(--wcl-surface); }
 .wcl-section-head { border-bottom: 0; padding-bottom: 0; }
 @media (min-width: 769px) { .wcl-section-head { align-items: flex-end; } }
@@ -255,7 +258,7 @@ body { font-size: 15px; color: var(--wcl-text); }
   .wcl-hero { min-height: 0; }
   .wcl-hero .wcl-container.wcl-hero-grid { padding-top: 36px; }
   .wcl-hero h1 { font-size: 40px; }
-  .wcl-features { margin-top: 10px; }
+  .wcl-features { margin-top: 15px; }
 }
 
 /* Mobile: nút pill "Xem thêm →" — rule skin `.wcl a.wcl-link-more` (0,2,1) đè rule mobile (0,2,0) làm chữ xanh trùng nền xanh (không thấy chữ).
