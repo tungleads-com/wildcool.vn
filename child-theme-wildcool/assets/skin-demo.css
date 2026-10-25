@@ -112,8 +112,16 @@ body { font-size: 15px; color: var(--wcl-text); }
 }
 .wcl a.wcl-link-more { color: var(--wcl-primary); font-size: 12px; font-weight: 700; text-transform: uppercase; }
 /* Khối sản phẩm theo danh mục (Xe tải van, Tải trung…): tiêu đề giữa trang như demo */
-.wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head { justify-content: center; text-align: center; position: relative; margin-bottom: 35px; }
-.wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head .wcl-link-more { position: absolute; right: 0; bottom: 6px; }
+/* Desktop: tiêu đề giữa trang, nút "Xem thêm →" nằm DƯỚI lưới sản phẩm và canh giữa (mobile ≤768px đã làm cùng cách ở wildcool.css).
+   `display: contents` để link (con của head) thành con trực tiếp của .wcl-container (flex column) ⇒ `order` được mà không đổi DOM. */
+@media (min-width: 769px) {
+  .wcl-cat-block:has(.wcl-products) > .wcl-container { display: flex; flex-direction: column; }
+  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head { display: contents; }
+  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head > div { order: 1; text-align: center; margin-bottom: 35px; }
+  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-products,
+  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-scroller { order: 2; }
+  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head .wcl-link-more { order: 3; align-self: center; margin-top: 28px; }
+}
 
 /* ---------- Thẻ danh mục (ảnh + lớp phủ navy) ---------- */
 /* Nền thẻ SÁNG + ảnh 100% để thấy rõ xe; lớp phủ navy chỉ nằm ~45% phía dưới để chữ trắng đọc được. */
@@ -215,7 +223,6 @@ body { font-size: 15px; color: var(--wcl-text); }
   .wcl-hero .wcl-container.wcl-hero-grid { padding-top: 36px; }
   .wcl-hero h1 { font-size: 40px; }
   .wcl-features { margin-top: 10px; }
-  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head .wcl-link-more { position: static; }
 }
 
 /* Mobile: nút pill "Xem thêm →" — rule skin `.wcl a.wcl-link-more` (0,2,1) đè rule mobile (0,2,0) làm chữ xanh trùng nền xanh (không thấy chữ).
