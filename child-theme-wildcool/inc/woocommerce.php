@@ -13,9 +13,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// WCL3.1 — 20 sản phẩm/trang (4 cột × 5 dòng). Phải đặt sớm: WooCommerce đọc
+// WCL3.1 — 40 sản phẩm/trang (4 cột × 10 dòng ở desktop), nhiều hơn thì phân trang. Phải đặt sớm: WooCommerce đọc
 // filter này ở pre_get_posts (trước template_redirect). Prio 20 để thắng default 10 của theme cha.
-add_filter( 'loop_shop_per_page', static fn () => 20, 20 );
+add_filter( 'loop_shop_per_page', static fn () => 40, 20 );
 
 /** Trang shop + lưu trữ taxonomy sản phẩm. */
 function wcl_is_shop_archive(): bool {
@@ -320,14 +320,14 @@ function wcl_price_label( int $v ): string {
 }
 
 /**
- * WCL3.1 — Thanh kéo khoảng giá 2 đầu (100 triệu – 3 tỷ, bước 50 triệu) — dùng query var min_price / max_price
+ * WCL3.1 — Thanh kéo khoảng giá 2 đầu (1 triệu – 100 triệu, bước 1 triệu; 2026-10-25 Tùng đổi từ 100 triệu – 3 tỷ) — dùng query var min_price / max_price
  * sẵn có của WooCommerce. Thả tay là tự lọc (JS `assets/price-range.js`).
  * Ở đầu mút (min/max mặc định) KHÔNG gửi tham số → URL sạch. Giữ nguyên tham số orderby hiện tại.
  */
 function wcl_price_filter_bar(): void {
-	$limit_min = 100000000;
-	$limit_max = 3000000000;
-	$step      = 50000000;
+	$limit_min = 1000000;
+	$limit_max = 100000000;
+	$step      = 1000000;
 
 	$base = is_shop() ? get_permalink( wc_get_page_id( 'shop' ) ) : get_term_link( get_queried_object() );
 	if ( ! $base || is_wp_error( $base ) ) {
@@ -385,7 +385,7 @@ add_action( 'woocommerce_product_query', static function ( WP_Query $q ): void {
  * WCL3.13 — Dải logo thương hiệu (taxonomy `product_brand` của WooCommerce) trong thanh công cụ.
  * Bấm logo = lọc các dòng xe của thương hiệu đó TẠI CHỖ (`?wcl_brand=slug` + `woocommerce_product_query`), giữ danh mục,
  * sắp xếp, khoảng giá đang chọn; bấm lại logo đang sáng = bỏ lọc. (KHÔNG dùng `?product_brand=`: query var đó biến trang
- * thành archive thương hiệu — đổi tiêu đề, mất thanh công cụ — đã thử.) Chỉ hiện thương hiệu CÓ ảnh (term meta `thumbnail_id`).
+ * thành archive thương hiệu — đổi tiêu đề, mất thanh công cụ — đã thử.) Thương hiệu có ảnh (term meta `thumbnail_id`) hiện logo; chưa có ảnh thì hiện tên dạng chữ.
  */
 function wcl_brand_logos_bar(): void {
 	if ( ! taxonomy_exists( 'product_brand' ) ) {
@@ -398,6 +398,12 @@ function wcl_brand_logos_bar(): void {
 	}
 
 	$cur = wcl_brand_param();
+	// Trang 1 danh mục: chỉ hãng CÓ sản phẩm trong danh mục này (đếm của term là toàn site ⇒ bấm có thể ra 0 SP).
+	$in_cat = null;
+	if ( is_tax( 'product_cat' ) ) {
+		$ids    = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'fields' => 'ids', 'nopaging' => true, 'no_found_rows' => true, 'tax_query' => array( array( 'taxonomy' => 'product_cat', 'terms' => get_queried_object_id() ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+		$in_cat = $ids ? array_flip( wp_get_object_terms( $ids, 'product_brand', array( 'fields' => 'ids' ) ) ) : array();
+	}
 	if ( is_shop() || is_tax( 'product_brand' ) ) {
 		// Trang thương hiệu: lọc chồng 2 hãng luôn ra 0 SP → logo trỏ về trang cửa hàng; hãng đang xem coi như đang chọn.
 		$base = get_permalink( wc_get_page_id( 'shop' ) );
@@ -415,20 +421,25 @@ function wcl_brand_logos_bar(): void {
 	$items = '';
 	foreach ( $brands as $brand ) {
 		$thumb_id = (int) get_term_meta( $brand->term_id, 'thumbnail_id', true );
-		if ( ! $thumb_id ) {
+		$active   = ( $cur === $brand->slug );
+		// Hãng không có SP trong danh mục này: ẩn (trừ hãng đang lọc để còn bỏ lọc, và logo hãng chưa có SP nào toàn site = ô tĩnh như cũ).
+		if ( null !== $in_cat && ! $active && ! isset( $in_cat[ $brand->term_id ] ) && ( $brand->count > 0 || ! $thumb_id ) ) {
 			continue;
 		}
-		$active = ( $cur === $brand->slug );
-		$img    = wp_get_attachment_image( $thumb_id, 'medium', false, array( 'alt' => $brand->name, 'loading' => 'lazy' ) );
+		// Có ảnh ⇒ logo; chưa có ảnh (chỉ nhập tên) ⇒ hiện tên dạng chữ, vẫn bấm để lọc.
+		$img = $thumb_id ? wp_get_attachment_image( $thumb_id, 'medium', false, array( 'alt' => $brand->name, 'loading' => 'lazy' ) ) : '';
+		if ( '' === $img ) {
+			$img = esc_html( $brand->name );
+		}
 		// Chưa có sản phẩm → chỉ hiện logo (span), không gắn link.
 		$has  = $brand->count > 0;
 		$href = add_query_arg( $active ? $keep : $keep + array( 'wcl_brand' => $brand->slug ), $base );
 		$items .= sprintf(
-			'<%1$s class="wcl-brand-logos__item%2$s"%3$s title="%4$s">%5$s</%1$s>',
+			'<%1$s class="wcl-brand-logos__item%2$s"%3$s%4$s>%5$s</%1$s>',
 			$has ? 'a' : 'span',
-			$active ? ' is-active' : ( $has ? '' : ' is-static' ),
-			$has ? ' href="' . esc_url( $href ) . '"' . ( $active ? ' aria-current="true"' : '' ) : '',
-			esc_attr( $brand->name ),
+			( $thumb_id ? '' : ' is-text' ) . ( $active ? ' is-active' : ( $has ? '' : ' is-static' ) ),
+			$has ? ' href="' . esc_url( $href ) . '"' . ( $active ? ' aria-current="true"' : '' ) : ' aria-disabled="true"',
+			$thumb_id ? ' title="' . esc_attr( $brand->name ) . '"' : '', // chữ đã hiện tên ⇒ không lặp tooltip
 			$img
 		);
 	}

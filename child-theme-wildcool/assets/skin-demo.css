@@ -111,16 +111,44 @@ body { font-size: 15px; color: var(--wcl-text); }
   background: none; padding: 0; border-radius: 0; color: var(--wcl-primary); font-size: 11px; font-weight: 700; letter-spacing: 3px; margin-bottom: 8px;
 }
 .wcl a.wcl-link-more { color: var(--wcl-primary); font-size: 12px; font-weight: 700; text-transform: uppercase; }
-/* Khối sản phẩm theo danh mục (Xe tải van, Tải trung…): tiêu đề giữa trang như demo */
-/* Desktop: tiêu đề giữa trang, nút "Xem thêm →" nằm DƯỚI lưới sản phẩm và canh giữa (mobile ≤768px đã làm cùng cách ở wildcool.css).
-   `display: contents` để link (con của head) thành con trực tiếp của .wcl-container (flex column) ⇒ `order` được mà không đổi DOM. */
+/* Khối sản phẩm theo danh mục: tiêu đề h2 canh trái + gạch nhấn ngắn, bên dưới là thanh chip danh mục con (theo mẫu thiết kế). */
+.wcl-cat-block--products .wcl-section-head > div { text-align: left; width: 100%; }
+.wcl-cat-block--products .wcl-section-head h2 {
+  color: var(--wcl-navy); font-weight: 800; letter-spacing: .3px; line-height: 1.25;
+  font-size: var(--wcl-h2);
+}
+.wcl-cat-block--products { --wcl-h2: 22px; }
+.wcl-cat-block--products .wcl-section-head h2::after {
+  display: block; content: ""; width: 44px; height: 4px; margin: 14px 0 0;
+  border-radius: 2px; background: var(--wcl-primary);
+}
+.wcl-subcats {
+  --wcl-chip-bar: var(--wcl-surface); --wcl-chip: #fff;
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 12px 14px;
+  background: var(--wcl-chip-bar); border-radius: 12px;
+}
+.wcl-section.alt .wcl-subcats { --wcl-chip-bar: #fff; --wcl-chip: var(--wcl-surface); } /* khối nền xen kẽ: đảo màu thanh/chip */
+.wcl-subcats a {
+  padding: 9px 20px; border-radius: 8px; background: var(--wcl-chip); color: var(--wcl-text);
+  font-size: 15px; font-weight: 500; line-height: 1.3; white-space: nowrap;
+}
+.wcl-subcats a:hover { background: var(--wcl-primary-tint); color: var(--wcl-primary-dark); }
+.wcl-subcats a.is-active { background: var(--wcl-primary); color: var(--wcl-on-primary); font-weight: 600; }
+@media (max-width: 768px) {
+  .wcl-cat-block--products { --wcl-h2: 20px; }
+  /* Mobile: chip cuộn ngang thay vì xuống nhiều dòng */
+  .wcl-subcats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 16px; }
+  .wcl-subcats::-webkit-scrollbar { display: none; }
+}
+/* Desktop (≥769px): "Xem thêm →" cùng dòng với h2, góc phải (mobile ≤768px: nút nằm DƯỚI lưới, xem wildcool.css).
+   Chiều cao link = đúng 1 dòng h2 (--wcl-h2 × line-height 1.25) để căn giữa theo chiều dọc với tiêu đề. */
 @media (min-width: 769px) {
-  .wcl-cat-block:has(.wcl-products) > .wcl-container { display: flex; flex-direction: column; }
-  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head { display: contents; }
-  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head > div { order: 1; text-align: center; margin-bottom: 35px; }
-  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-products,
-  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-scroller { order: 2; }
-  .wcl-cat-block:has(.wcl-products) > .wcl-container > .wcl-section-head .wcl-link-more { order: 3; align-self: center; margin-top: 28px; }
+  .wcl-cat-block--products > .wcl-container { position: relative; }
+  .wcl-cat-block--products .wcl-section-head h2 { padding-right: 110px; } /* chừa chỗ cho nút "Xem thêm" khi tiêu đề dài xuống dòng */
+  .wcl-cat-block--products > .wcl-container > .wcl-section-head { margin-bottom: 28px; }
+  .wcl-cat-block--products > .wcl-container > .wcl-section-head .wcl-link-more {
+    position: absolute; top: 0; right: 0; display: flex; align-items: center; height: calc(var(--wcl-h2) * 1.25);
+  }
 }
 
 /* ---------- Thẻ danh mục (ảnh + lớp phủ navy) ---------- */

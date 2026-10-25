@@ -825,6 +825,7 @@ body.wcl .star-rating { color: var(--wcl-star); }
 /* Dính khi cuộn CHỈ khi màn hình đủ cao để chứa cả 2 hộp (cột cao hơn màn hình mà dính thì phần đáy bị cắt). */
 @media (min-width: 1025px) and (min-height: 1000px) { .wcl-shop-aside { position: sticky; top: 96px; } }
 .wcl-shop .wcl-products { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 1200px) { .wcl-shop .wcl-products, .wcl-shop .wcl-shop-main ul.products { grid-template-columns: repeat(4, 1fr); } } /* ≥1200px: 4 cột (tablet 3, mobile 2) — dưới 1200px thẻ chỉ còn ~160px nên giữ 3 cột */
 
 /* ---------- Contact ---------- */
 .wcl-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
@@ -1226,11 +1227,16 @@ body.wcl main#main { padding-block: 0; }
 .wcl-brand-logos__item:hover img,
 .wcl-brand-logos__item.is-active img { filter: none; opacity: 1; }
 .wcl a.wcl-brand-logos__item.is-active { box-shadow: 0 0 0 1px var(--wcl-primary-dark); }
+.wcl-brand-logos__item.is-text { width: auto; min-width: 72px; padding: 6px 18px; font-size: 14px; font-weight: 600; color: var(--wcl-text); white-space: nowrap; }
+.wcl a.wcl-brand-logos__item.is-text:hover, .wcl a.wcl-brand-logos__item.is-text.is-active { color: var(--wcl-primary-dark); }
+.wcl-brand-logos__item.is-text.is-static { color: var(--wcl-muted); }
 @media (max-width: 900px) { /* mobile: toolbar 1 cột, dải logo 1 hàng chia đều (tối đa 64×34) */
   .wcl-shop-toolbar { grid-template-columns: minmax(0, 1fr); }
   .wcl-shop-toolbar > .wcl-price-range { grid-column: 1; }
   .wcl-brand-logos { flex-wrap: nowrap; gap: 6px; }
   .wcl .wcl-brand-logos__item { flex: 1 1 0; width: auto; height: 34px; max-width: 64px; min-width: 0; padding: 4px 6px; }
+  .wcl .wcl-brand-logos__item.is-text { flex: 0 0 auto; max-width: none; padding: 4px 14px; }
+  .wcl-brand-logos { overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; } /* nhiều thương hiệu chữ ⇒ cuộn ngang; padding chừa chỗ cho vòng viền khỏi bị cắt */
 }
 
 @media (max-width: 900px) {

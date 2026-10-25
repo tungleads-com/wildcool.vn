@@ -22,6 +22,17 @@ if ( ! is_array( $wcl_blocks ) || ! $wcl_blocks ) {
 
 $wcl_rendered = 0;
 
+// 1 truy vấn lấy mọi danh mục con, gom theo cha (hide_empty=false: con chưa có sản phẩm vẫn hiện chip).
+$wcl_children_by_parent = array();
+$wcl_all_cats           = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false, 'parent__not_in' => array( 0 ) ) );
+foreach ( is_array( $wcl_all_cats ) ? $wcl_all_cats : array() as $wcl_c ) {
+	$wcl_children_by_parent[ $wcl_c->parent ][] = $wcl_c;
+}
+$wcl_url = static function ( WP_Term $t ): string {
+	$u = get_term_link( $t );
+	return is_wp_error( $u ) ? '' : (string) $u;
+};
+
 foreach ( $wcl_blocks as $wcl_block ) {
 	if ( ! is_array( $wcl_block ) ) {
 		continue;
@@ -75,13 +86,21 @@ foreach ( $wcl_blocks as $wcl_block ) {
 	$wcl_title = trim( (string) ( $wcl_block['title'] ?? '' ) );
 	$wcl_title = '' !== $wcl_title ? $wcl_title : $wcl_term->name;
 	?>
-	<section class="wcl-section<?php echo esc_attr( $wcl_alt ); ?> wcl-cat-block wcl-cat-block--<?php echo esc_attr( $wcl_layout ); ?>">
+	<section class="wcl-section<?php echo esc_attr( $wcl_alt ); ?> wcl-cat-block wcl-cat-block--products wcl-cat-block--<?php echo esc_attr( $wcl_layout ); ?>">
 		<div class="wcl-container">
 			<div class="wcl-section-head">
 				<div>
 					<h2><?php echo esc_html( $wcl_title ); ?></h2>
+					<?php if ( ! empty( $wcl_children_by_parent[ $wcl_term->term_id ] ) ) : // Chip danh mục con; không có con ⇒ không in. ?>
+						<nav class="wcl-subcats" aria-label="<?php echo esc_attr( $wcl_title ); ?>">
+							<a class="is-active" aria-current="true" href="<?php echo esc_url( $wcl_url( $wcl_term ) ); ?>"><?php esc_html_e( 'Tất cả', 'tungleads-theme' ); ?></a>
+							<?php foreach ( $wcl_children_by_parent[ $wcl_term->term_id ] as $wcl_child ) : ?>
+								<a href="<?php echo esc_url( $wcl_url( $wcl_child ) ); ?>"><?php echo esc_html( $wcl_child->name ); ?></a>
+							<?php endforeach; ?>
+						</nav>
+					<?php endif; ?>
 				</div>
-				<a class="wcl-link-more" href="<?php echo esc_url( (string) get_term_link( $wcl_term ) ); ?>"><?php esc_html_e( 'Xem thêm →', 'tungleads-theme' ); ?></a>
+				<a class="wcl-link-more" href="<?php echo esc_url( $wcl_url( $wcl_term ) ); ?>"><?php esc_html_e( 'Xem thêm →', 'tungleads-theme' ); ?></a>
 			</div>
 			<?php if ( 'scroll' === $wcl_layout ) : ?>
 				<?php wcl_scroller_open(); // WCL2.8 — nút cuộn ‹ (chỉ bố cục "Cuộn ngang") ?>
