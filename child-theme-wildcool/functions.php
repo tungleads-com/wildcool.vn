@@ -527,15 +527,14 @@ add_action(
 	20
 );
 
-/** <title> trang chủ chỉ lấy "Tên trang web" (Cài đặt → Chung), bỏ "Mô tả ngắn" ⇒ không còn đuôi "- …mô tả dài…". Prio 99 để thắng filter của plugin SEO. */
+/**
+ * <title> trang chủ chỉ lấy "Tên trang web" (Cài đặt → Chung), bỏ "Mô tả ngắn". Dùng `pre_get_document_title` prio 99
+ * (cắt ngang) thay vì `document_title_parts` vì plugin SEO (Rank Math đang bật ở production) tự dựng tiêu đề theo mẫu
+ * "%sitename% - %sitedesc%" và trả sớm qua chính filter này ở prio 15 ⇒ chỉ lọc `parts` là không đủ.
+ */
 add_filter(
-	'document_title_parts',
-	static function ( array $parts ): array {
-		if ( is_front_page() ) {
-			unset( $parts['tagline'] );
-		}
-		return $parts;
-	},
+	'pre_get_document_title',
+	static fn ( $title ) => is_front_page() ? wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) : $title,
 	99
 );
 
