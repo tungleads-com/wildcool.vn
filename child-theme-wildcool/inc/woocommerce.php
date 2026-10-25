@@ -723,9 +723,15 @@ function wcl_single_spec_items(): array {
 	if ( function_exists( 'tlpi_spec_fields' ) ) {
 		$list = array();
 		foreach ( tlpi_spec_fields() as $key => $def ) {
-			$list[ $key ] = array( (string) $def[0], $rows[ $key ][1] ?? $generic );
+			// Icon admin chọn trong plugin (thư viện `tlpi_icon_inner`) thắng icon mặc định của theme.
+			$inner        = ! empty( $def[2] ) && function_exists( 'tlpi_icon_inner' ) ? tlpi_icon_inner( (string) $def[2] ) : '';
+			$list[ $key ] = array( (string) $def[0], '' !== $inner ? $inner : '<path d="' . esc_attr( $rows[ $key ][1] ?? $generic ) . '"/>' );
 		}
 		$rows = $list;
+	} else {
+		foreach ( $rows as $key => $def ) {
+			$rows[ $key ][1] = '<path d="' . esc_attr( $def[1] ) . '"/>';
+		}
 	}
 
 	$items = array();
@@ -745,7 +751,7 @@ function wcl_single_spec_items(): array {
 		$label = trim( (string) ( $r['label'] ?? '' ) );
 		$val   = trim( (string) ( $r['value'] ?? '' ) );
 		if ( '' !== $label && '' !== $val ) {
-			$items[] = array( $label, 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', $val );
+			$items[] = array( $label, '<path d="' . $generic . '"/>', $val );
 		}
 	}
 	return $items;
@@ -762,12 +768,12 @@ function wcl_single_spec_table(): void {
 	echo '<h3 class="wcl-spec__title">' . esc_html__( 'Thông số kỹ thuật', 'tungleads-theme' ) . '</h3>';
 	echo '<dl class="wcl-spec__grid">';
 	foreach ( $items as $it ) {
-		list( $label, $path, $val ) = $it;
+		list( $label, $svg_inner, $val ) = $it; // $svg_inner = ruột SVG tin cậy (thư viện plugin hoặc path của theme).
 		printf(
 			'<div class="wcl-spec__row"><span class="wcl-spec__ic" aria-hidden="true">'
-			. '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="%s"/></svg>'
+			. '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
 			. '</span><span class="wcl-spec__text"><dt class="wcl-spec__label">%s</dt><dd class="wcl-spec__value">%s</dd></span></div>',
-			esc_attr( $path ),
+			$svg_inner, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			esc_html( $label ),
 			nl2br( esc_html( $val ) )
 		);

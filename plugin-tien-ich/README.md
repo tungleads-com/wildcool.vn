@@ -59,7 +59,9 @@ sang `/author/admin/` — tức bot có sẵn *tên đăng nhập thật* để 
 - **Đổi tên** chỉ đổi nhãn; mã trường (`key` = tên meta `_tlpi_spec_<key>`) giữ nguyên ⇒ dữ liệu đã nhập không mất.
 - **Xoá** = ẩn khỏi trang sửa sản phẩm + trang chi tiết; dữ liệu cũ vẫn nằm trong DB (thêm lại đúng mã là hiện lại).
 - Trường **thêm mới** tự sinh mã từ nhãn (a-z0-9_), không trùng mã đã có. Xoá hết trường = chỉ còn "Thông số khác" nhập theo từng sản phẩm.
-- Theme (`tthn_single_spec_items()`) lấy danh sách + nhãn từ `tlpi_spec_fields()`; theme chỉ gán icon (key đã biết có icon riêng, key mới dùng icon danh sách chung). 2 dòng ở card SP (Tải trọng / Thùng xe) đọc thẳng meta `payload` / `size` — nên xoá 2 trường này khỏi danh sách thì ô nhập biến mất nhưng card vẫn hiện dữ liệu cũ của sản phẩm.
+- **Icon cho từng trường:** nút vuông bên trái mỗi dòng mở hộp chọn icon (tìm kiếm tiếng Việt), lưu `icon` trong option `tlpi_spec_cfg`; trống = icon mặc định của theme. `tlpi_spec_fields()` trả `[nhãn, 'text', tên-icon]`.
+- **Thư viện icon** `includes/icons.php` + `includes/icons.json` (~200 icon Lucide, ISC, 24×24 nét `currentColor`, nhãn tiếng Việt). Dùng ở theme: `tlpi_icon_svg('ruler', 20)` hoặc `tlpi_icon_inner('ruler')`; thêm icon = thêm 1 mục vào `icons.json`.
+- Theme (`wcl_single_spec_items()`) lấy danh sách + nhãn + icon từ `tlpi_spec_fields()`; trường chưa chọn icon dùng icon mặc định theo key đã biết, key mới dùng icon danh sách chung. 2 dòng ở card SP (Tải trọng / Thùng xe) đọc thẳng meta `payload` / `size` — nên xoá 2 trường này khỏi danh sách thì ô nhập biến mất nhưng card vẫn hiện dữ liệu cũ của sản phẩm.
 
 ### v1.3.0 — Trang Settings chia TAB + Form tư vấn kiểu CF7 + SMTP Google (2026-10-11)
 

@@ -51,6 +51,48 @@
 		repeater('.tlpi-slist', '.tlpi-srow', '.tlpi-sadd', '#tlpi-srow-tpl');
 	});
 
+	/* ---- Chọn icon cho trường thông số SP: hộp thoại lưới icon + ô tìm kiếm (dữ liệu từ <script id="tlpi-icons-data">) ---- */
+	$(function () {
+		var $data = $('#tlpi-icons-data');
+		if (!$data.length) { return; }
+		var icons = JSON.parse($data.text() || '{}'), $target = null, $box = null;
+		function svg(inner, size) {
+			return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+		}
+		function build() {
+			var h = '<div class="tlpi-ipick__panel" role="dialog" aria-modal="true"><div class="tlpi-ipick__bar">' +
+				'<input type="search" class="tlpi-ipick__q" placeholder="Tìm icon (VD: nhiệt độ, điện, kích thước…)">' +
+				'<button type="button" class="button tlpi-ipick__none">Bỏ icon</button>' +
+				'<button type="button" class="button-link tlpi-ipick__close" aria-label="Đóng">&times;</button></div><div class="tlpi-ipick__grid">';
+			Object.keys(icons).forEach(function (n) {
+				h += '<button type="button" data-n="' + n + '" data-q="' + (icons[n][0] + ' ' + n).toLowerCase() + '" title="' + icons[n][0] + '">' + svg(icons[n][1], 26) + '</button>';
+			});
+			$box = $('<div class="tlpi-ipick" hidden>' + h + '</div></div></div>').appendTo('body');
+		}
+		function close() { $box.attr('hidden', true); $target = null; }
+		function pick(name) {
+			if (!$target) { return; }
+			$target.find('.tlpi-srow__icon').val(name);
+			$target.find('.tlpi-icon-btn').html(name ? svg(icons[name][1], 22) : '<span>+</span>');
+			close();
+		}
+		$(document).on('click', '.tlpi-icon-btn', function (e) {
+			e.preventDefault();
+			if (!$box) { build(); }
+			$target = $(this).closest('.tlpi-srow');
+			$box.removeAttr('hidden').find('.tlpi-ipick__q').val('').trigger('input').trigger('focus');
+		});
+		$(document).on('input', '.tlpi-ipick__q', function () {
+			var q = $.trim(this.value).toLowerCase();
+			$box.find('.tlpi-ipick__grid button').each(function () { this.hidden = q !== '' && this.getAttribute('data-q').indexOf(q) < 0; });
+		});
+		$(document).on('click', '.tlpi-ipick__grid button', function () { pick(this.getAttribute('data-n')); });
+		$(document).on('click', '.tlpi-ipick__none', function () { pick(''); });
+		$(document).on('click', '.tlpi-ipick__close', close);
+		$(document).on('click', '.tlpi-ipick', function (e) { if (e.target === this) { close(); } });
+		$(document).on('keydown', function (e) { if (e.key === 'Escape' && $box && !$box[0].hidden) { close(); } });
+	});
+
 	/* ---- Gửi email thử ---- */
 	$(function () {
 		$('#tlpi-smtp-test').on('click', function () {

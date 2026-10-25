@@ -36,6 +36,7 @@ require_once __DIR__ . '/includes/import-products.php';
 // Form tư vấn & báo giá cấu hình kiểu CF7 + SMTP Google / email nhận thông báo (v1.3.0).
 require_once __DIR__ . '/includes/form.php';
 require_once __DIR__ . '/includes/mail.php';
+require_once __DIR__ . '/includes/icons.php';
 require_once __DIR__ . '/includes/spec.php';
 /*
  * ---------------------------------------------------------------------------
@@ -519,13 +520,13 @@ function tlpi_spec_fields(): array {
 		$list = array();
 		foreach ( $cfg['fields'] as $f ) {
 			if ( is_array( $f ) && ! empty( $f['key'] ) && '' !== trim( (string) ( $f['label'] ?? '' ) ) ) {
-				$list[ (string) $f['key'] ] = (string) $f['label'];
+				$list[ (string) $f['key'] ] = array( (string) $f['label'], (string) ( $f['icon'] ?? '' ) );
 			}
 		}
 	}
 	$out = array();
-	foreach ( $list as $key => $label ) {
-		$out[ $key ] = array( $label, 'text' );
+	foreach ( $list as $key => $label ) { // [nhãn, kiểu, tên icon trong thư viện ('' = để theme chọn icon mặc định)]
+		$out[ $key ] = is_array( $label ) ? array( $label[0], 'text', $label[1] ) : array( $label, 'text', '' );
 	}
 	return $out;
 }

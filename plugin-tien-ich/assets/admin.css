@@ -26,3 +26,17 @@
 .tlpi-srow__key { color: #646970; font-size: 11px; min-width: 110px; }
 .tlpi-srow.ui-sortable-helper { box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
 .tlpi-srow.ui-sortable-placeholder { visibility: visible !important; background: #f6f7f7; border: 1px dashed #c3c4c7; }
+
+/* Chọn icon cho trường thông số SP */
+.tlpi-icon-btn { width: 40px; height: 36px; padding: 0 !important; display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto; }
+.tlpi-icon-btn span { font-size: 18px; color: #787c82; }
+.tlpi-ipick { position: fixed; inset: 0; z-index: 100000; background: rgba(0, 0, 0, .5); display: flex; align-items: center; justify-content: center; }
+.tlpi-ipick[hidden] { display: none; }
+.tlpi-ipick__panel { background: #fff; border-radius: 6px; width: min(760px, 94vw); max-height: 82vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0, 0, 0, .3); }
+.tlpi-ipick__bar { display: flex; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid #dcdcde; }
+.tlpi-ipick__q { flex: 1 1 auto; }
+.tlpi-ipick__close { font-size: 26px; line-height: 1; text-decoration: none; }
+.tlpi-ipick__grid { overflow: auto; padding: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; }
+.tlpi-ipick__grid button { height: 52px; border: 1px solid #dcdcde; background: #fff; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1d2327; }
+.tlpi-ipick__grid button[hidden] { display: none; }
+.tlpi-ipick__grid button:hover { border-color: #2271b1; color: #2271b1; background: #f0f6fc; }
