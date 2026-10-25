@@ -431,14 +431,14 @@ body.wcl .star-rating { color: var(--wcl-star); }
   padding: 7px 14px; border-radius: 999px; margin-bottom: 18px;
   box-shadow: var(--wcl-shadow);
 }
-.wcl-hero h1 {
+.wcl-hero .wcl-hero-title {
   font-size: clamp(30px, 4vw, 46px);
   line-height: 1.15;
   margin: 0 0 16px;
   font-weight: 700;
   letter-spacing: -.5px;
 }
-.wcl-hero h1 em { color: var(--wcl-primary-dark); font-style: normal; }
+.wcl-hero .wcl-hero-title em { color: var(--wcl-primary-dark); font-style: normal; }
 .wcl-hero p { font-size: 17px; color: var(--wcl-muted); margin: 0 0 26px; max-width: 520px; }
 .wcl-hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 

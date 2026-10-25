@@ -67,8 +67,8 @@ body { font-size: 15px; color: var(--wcl-text); }
   background: none; border: 0; box-shadow: none; padding: 0; margin-bottom: 16px; border-radius: 0;
   color: var(--wcl-gold); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
 }
-.wcl-hero h1 { font-size: clamp(40px, 6vw, 78px); line-height: 1.03; text-transform: uppercase; margin: 0 0 16px; letter-spacing: 0; }
-.wcl-hero h1 em { color: var(--wcl-gold); }
+.wcl-hero .wcl-hero-title { font-size: clamp(40px, 6vw, 78px); line-height: 1.03; text-transform: uppercase; margin: 0 0 16px; letter-spacing: 0; }
+.wcl-hero .wcl-hero-title em { color: var(--wcl-gold); }
 .wcl-hero p { color: #dce8f5; line-height: 1.8; font-size: 15px; max-width: 500px; }
 .wcl-hero .wcl-btn { text-transform: uppercase; font-size: 11px; font-weight: 700; padding: 14px 22px; }
 /* Nút trên nền tối giữ VÀNG để đủ tương phản (xanh logo trên navy/ảnh tối sẽ chìm) */
@@ -102,9 +102,9 @@ body { font-size: 15px; color: var(--wcl-text); }
 
 /* ---------- Khối + tiêu đề ---------- */
 .wcl-section { padding: 70px 0; }
-/* Khối danh mục nổi bật (#dong-xe, .wcl-cats): khoảng cách trên (tới hàng 4 cụm nổi bật) < dưới (tới khối sản phẩm kế tiếp, vốn có nền khác + đệm 70px riêng) */
-#dong-xe { padding: 44px 0 56px; }
-@media (max-width: 768px) { #dong-xe { padding: 28px 0 36px; } }
+/* Khối danh mục nổi bật (#dong-xe, .wcl-cats): đệm trên 44px, dưới 0 (khối sản phẩm kế tiếp có nền khác + đệm 70px riêng) */
+#dong-xe { padding: 44px 0 0; }
+@media (max-width: 768px) { #dong-xe { padding: 28px 0 5px; } }
 .wcl-section.alt { background: var(--wcl-surface); }
 .wcl-section-head { border-bottom: 0; padding-bottom: 0; }
 @media (min-width: 769px) { .wcl-section-head { align-items: flex-end; } }
@@ -257,7 +257,7 @@ body { font-size: 15px; color: var(--wcl-text); }
   /* Bỏ min-height 520px (hero căn đáy ⇒ để khoảng trống lớn phía trên chữ) + giảm padding-top 80→36px */
   .wcl-hero { min-height: 0; }
   .wcl-hero .wcl-container.wcl-hero-grid { padding-top: 36px; }
-  .wcl-hero h1 { font-size: 40px; }
+  .wcl-hero .wcl-hero-title { font-size: 40px; }
   .wcl-features { margin-top: 15px; }
 }
 

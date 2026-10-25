@@ -62,6 +62,9 @@ $wcl_cats_title = trim( (string) get_theme_mod( 'wcl_cats_title' ) );
 ?>
 <main id="main">
 
+	<?php // H1 duy nhất của trang chủ = Tên trang web (Cài đặt → Chung); ẩn bằng .screen-reader-text vì khối hero/banner đã là phần nhìn thấy. Tiêu đề hero (Customizer) là H2. ?>
+	<h1 class="screen-reader-text"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></h1>
+
 	<?php
 	/* WCL2.13 — banner slide đầu trang: Customizer → "Trang chủ …" → "Banner slide …". Không slide nào có ảnh ⇒ không in. */
 	$wcl_slides = wcl_banner_slides();
@@ -102,7 +105,7 @@ $wcl_cats_title = trim( (string) get_theme_mod( 'wcl_cats_title' ) );
 					<span class="wcl-hero-badge"><?php echo esc_html( $wcl_hero_badge ); ?></span>
 				<?php endif; ?>
 				<?php if ( '' !== $wcl_hero_title ) : ?>
-					<h1><?php echo wp_kses( $wcl_hero_title, array( 'br' => array(), 'em' => array() ) ); ?></h1>
+					<h2 class="wcl-hero-title"><?php echo wp_kses( $wcl_hero_title, array( 'br' => array(), 'em' => array() ) ); ?></h2>
 				<?php endif; ?>
 				<?php if ( '' !== $wcl_hero_desc ) : ?>
 					<p><?php echo esc_html( $wcl_hero_desc ); ?></p>
