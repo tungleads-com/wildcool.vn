@@ -1172,6 +1172,7 @@ body.wcl main#main { padding-block: 0; }
 }
 .woocommerce .wcl-shop-toolbar .woocommerce-ordering { margin: 0; float: none; }
 .woocommerce .wcl-shop-main .woocommerce-ordering select {
+  width: 100%; /* rộng bằng khối khoảng giá (cùng cột của toolbar) */
   height: 42px; padding: 0 42px 0 16px; border: 1px solid var(--wcl-line); border-radius: 5px;
   font-family: inherit; font-size: 14px; font-weight: 600; color: var(--wcl-text);
   cursor: pointer; -webkit-appearance: none; appearance: none;
