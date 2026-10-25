@@ -170,6 +170,11 @@ body { font-size: 15px; color: var(--wcl-text); }
 .wcl-tablist__btn { padding: 0 24px; min-height: 50px; font-size: 14px; font-weight: 700; border-radius: 999px; }
 .wcl-tablist__btn:hover { background: var(--wcl-primary-tint); border-color: var(--wcl-primary); color: var(--wcl-primary-dark); }
 .wcl-tablist__btn.is-active { background: var(--wcl-primary); border-color: var(--wcl-primary); color: #fff; }
+/* Mobile: skin-demo nạp SAU wildcool.css nên rule desktop ở trên (cao 50px, padding 24px) đè bản mobile ⇒ khai lại để tab nhỏ gọn */
+@media (max-width: 768px) {
+  .wcl-tablist { gap: 8px; margin-bottom: 20px; }
+  .wcl-tablist__btn { min-height: 38px; padding: 0 14px; font-size: 13px; }
+}
 
 /* ⚠️ Link màu riêng phải dùng `.wcl a.xxx` (0,2,1): rule nền `.wcl a { color: inherit }` của theme đè mất `.xxx` đơn. */
 /* ---------- Thẻ sản phẩm ---------- */
